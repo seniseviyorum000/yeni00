@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehrama - Aşk Sitesi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #ff3838);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .verification-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+        }
+
+        .verification-title {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .verification-btn {
+            padding: 20px 40px;
+            font-size: 1.5em;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .verification-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .main-site {
+            display: none;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .egg-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            position: relative;
+        }
+
+        .egg {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(45deg, #fff, #f8f9fa, #e9ecef);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .egg:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #e74c3c;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: scale(0) translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) translateY(-50px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) translateY(-100px);
+            }
+        }
+
+        .messages-container {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            color: #2c3e50;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message:nth-child(1) { animation-delay: 0.2s; }
+        .message:nth-child(2) { animation-delay: 0.4s; }
+        .message:nth-child(3) { animation-delay: 0.6s; }
+        .message:nth-child(4) { animation-delay: 0.8s; }
+        .message:nth-child(5) { animation-delay: 1.0s; }
+        .message:nth-child(6) { animation-delay: 1.2s; }
+        .message:nth-child(7) { animation-delay: 1.4s; }
+        .message:nth-child(8) { animation-delay: 1.6s; }
+        .message:nth-child(9) { animation-delay: 1.8s; }
+        .message:nth-child(10) { animation-delay: 2.0s; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            color: white;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="verification-screen" id="verificationScreen">
+        <h1 class="verification-title">Giriş Doğrulaması</h1>
+        <p style="font-size: 1.3em; margin-bottom: 30px;">Bu siteye girmek için aşağıdaki soruyu cevaplayın:</p>
+        <p style="font-size: 1.5em; margin-bottom: 40px; font-weight: bold;">Sen ne kadar tatlısın?</p>
+        <button class="verification-btn" onclick="verifyAccess()">PUST OLDUĞUMU DOĞRULA</button>
+    </div>
+
+    <div class="main-site" id="mainSite">
+        <div class="egg-container">
+            <div class="egg" onclick="createHeartBurst()" id="eggButton">
+                Z❤️R
+            </div>
+        </div>
+        
+        <div class="messages-container" id="messagesContainer">
+            <div class="message">Gözlerin, gecemin en parlak yıldızı gibi ışıldıyor ✨</div>
+            <div class="message">Gülüşün, kalbimdeki tüm yaraları iyileştiriyor 💖</div>
+            <div class="message">Sesin, ruhuma en huzurlu melodiyi fısıldıyor 🎶</div>
+            <div class="message">Varlığın, hayatımın en güzel anlamı 🌹</div>
+            <div class="message">Kalbin, dünyanın en saf ve en özel hazinesi 🌸</div>
+            <div class="message">Sana baktığımda içim daima bahar oluyor 🌼</div>
+            <div class="message">Sevgini hissetmek, bana verilen en büyük hediye 🎁</div>
+            <div class="message">Sen, hayallerimin en tatlı gerçeğisin 🌙</div>
+            <div class="message">İsmine dokunan her kelime şiire dönüşüyor 📖</div>
+            <div class="message">Yanımda olduğunda dünya cennet gibi geliyor 🌺</div>
+        </div>
+    </div>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '✨';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function verifyAccess() {
+            const verificationScreen = document.getElementById('verificationScreen');
+            const mainSite = document.getElementById('mainSite');
+            
+            verificationScreen.style.transform = 'scale(0)';
+            verificationScreen.style.opacity = '0';
+            verificationScreen.style.transition = 'all 1s ease';
+            
+            setTimeout(() => {
+                verificationScreen.classList.add('hidden');
+                mainSite.style.display = 'block';
+                mainSite.style.opacity = '0';
+                mainSite.style.transform = 'scale(0)';
+                
+                setTimeout(() => {
+                    mainSite.style.transition = 'all 1s ease';
+                    mainSite.style.opacity = '1';
+                    mainSite.style.transform = 'scale(1)';
+                }, 100);
+            }, 1000);
+        }
+
+        function createHeartBurst() {
+            const egg = document.getElementById('eggButton');
+            const rect = egg.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 20;
+                const distance = 50 + Math.random() * 100;
+                const finalX = centerX + Math.cos(angle) * distance;
+                const finalY = centerY + Math.sin(angle) * distance;
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.transition = 'all 2s ease-out';
+                    heart.style.left = finalX + 'px';
+                    heart.style.top = finalY - 100 + 'px';
+                    heart.style.opacity = '0';
+                    heart.style.transform = 'scale(2)';
+                }, 10);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }
+
+            // Yumurtayı sallandır
+            egg.style.animation = 'none';
+            setTimeout(() => {
+                egg.style.animation = '';
+            }, 10);
+        }
+
+        // Sayfa yüklendiğinde yıldızları oluştur
+        createStars();
+    </script>
+</body>
+</html>
